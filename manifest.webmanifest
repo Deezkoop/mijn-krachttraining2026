@@ -1,0 +1,9 @@
+{
+  "name": "Mijn Krachttraining",
+  "short_name": "Krachttraining",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f5f1",
+  "theme_color": "#182d2b",
+  "description": "Persoonlijke krachttraining-app met Workout A en B"
+}
