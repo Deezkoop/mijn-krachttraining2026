@@ -16,6 +16,10 @@ Gratis publicatie-opties:
 
 ## Gebruik
 - Start Workout A of B.
+- Een open training kan via het overzicht worden hervat met 'Verder met mijn training'.
+- Afgeronde trainingen kunnen achteraf worden bewerkt; de oorspronkelijke trainingsdatum blijft behouden.
+- Na het afvinken van een set start de rusttimer automatisch direct onder de betreffende oefening.
+- Elke oefening toont een kleine schematische lijnillustratie.
 - Per set kun je gewicht en herhalingen aanpassen met +/− of via het invoerveld.
 - De laatste afgeronde uitvoering van dezelfde workout wordt als referentie getoond.
 - Sets worden direct lokaal opgeslagen.
@@ -30,3 +34,7 @@ Trainingsgegevens staan in de lokale opslag van de browser op dit apparaat. Wis 
 - Een browser kan timer-intervals pauzeren wanneer de app op de achtergrond staat. De eindtijdbenadering corrigeert de resterende tijd bij terugkeer; een gegarandeerde achtergrondalarmservice is niet mogelijk met alleen een eenvoudige PWA.
 - Browsernotificaties vereisen toestemming en kunnen per Android-versie/batterij-instelling verschillen.
 - Dit pakket is niet als native APK gebouwd.
+
+
+## Bijwerken
+Vervang bij een nieuwe versie de bestaande bestanden in GitHub. Wis geen browsergegevens en gebruik de JSON-back-up voordat je wijzigingen aan de opslag uitvoert.

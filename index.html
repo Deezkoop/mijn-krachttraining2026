@@ -10,6 +10,18 @@
 <style>
 :root{--bg:#f3f5f1;--card:#fff;--ink:#182d2b;--muted:#687873;--accent:#b6d2c2;--accent2:#dce9df;--line:#e2e8e2;--warn:#fff1d8;--good:#e3f4e8}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{border:0;border-radius:14px;padding:13px 16px;background:var(--ink);color:white;font-weight:650;cursor:pointer;min-height:48px}button.secondary{background:var(--accent2);color:var(--ink)}button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.4}.app{max-width:760px;margin:auto;padding:16px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}.brand{font-weight:800;font-size:20px;letter-spacing:-.4px}.pill{background:var(--accent2);border-radius:99px;padding:6px 10px;font-size:12px;color:var(--ink)}h1{font-size:29px;line-height:1.1;margin:12px 0 8px;letter-spacing:-.8px}h2{font-size:20px;margin:24px 0 12px}h3{font-size:17px;margin:0}.muted{color:var(--muted);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #182d2b08}.hero{background:var(--ink);color:white;padding:22px;border-radius:24px;margin:12px 0 18px}.hero .muted{color:#c6d2cc}.workouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.workoutBtn{min-height:116px;text-align:left;padding:18px;background:var(--accent);color:var(--ink);font-size:18px}.workoutBtn span{display:block;font-size:13px;font-weight:500;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{font-size:24px;display:block}.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.nav button{white-space:nowrap;padding:10px 14px;min-height:42px}.nav button.active{background:var(--accent);color:var(--ink)}.exercise{border:1px solid var(--line);border-radius:18px;margin:12px 0;background:white;overflow:hidden}.exhead{padding:15px 16px;background:#f9fbf8;display:flex;justify-content:space-between;gap:12px}.exmeta{font-size:12px;color:var(--muted);margin-top:4px}.setrow{display:grid;grid-template-columns:38px 1fr 1fr 42px;gap:7px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}.setrow input{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;background:#fff;color:var(--ink)}.setrow .done{width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;background:var(--accent2);color:var(--ink)}.setrow .done.checked{background:#246b45;color:white}.setnum{font-weight:750;text-align:center}.prev{font-size:11px;color:var(--muted);padding:0 12px 8px}.stepper{display:flex;gap:5px;align-items:center}.stepper button{min-height:40px;width:38px;padding:0;background:var(--accent2);color:var(--ink)}.timer{background:var(--ink);color:white;border-radius:20px;padding:18px;margin:14px 0;text-align:center}.timer strong{font-size:42px;display:block;font-variant-numeric:tabular-nums}.timer button{margin:4px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#6c9b7b;width:0}.hidden{display:none!important}textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:76px}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.historyitem{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:11px;background:var(--accent2);padding:4px 8px;border-radius:20px}.small{font-size:12px}.sectiontitle{display:flex;justify-content:space-between;align-items:center}.notice{padding:12px;border-radius:12px;background:var(--warn);font-size:13px}.record{background:var(--good);padding:10px;border-radius:12px;margin-top:8px;font-size:13px}
+
+.exercise-top{display:flex;gap:12px;align-items:center;min-width:0}
+.exercise-art{width:76px;height:76px;flex:0 0 76px;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center}
+.exercise-art svg{width:68px;height:68px}
+.exercise-timer{margin:10px 12px 12px;padding:10px 12px;background:#f3f6f2;border:1px solid var(--line);border-radius:14px}
+.exercise-timer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exercise-timer strong{font-size:23px;font-variant-numeric:tabular-nums}
+.exercise-timer .row{margin-top:7px}
+.exercise-timer button{min-height:38px;padding:8px 11px;font-size:13px}
+.resume-card{border:1px solid #9dbba6;background:#edf5ee;border-radius:16px;padding:14px;margin:12px 0}
+.resume-card .row{justify-content:space-between}
+
 @media(max-width:420px){.app{padding:12px}.setrow{grid-template-columns:28px 1fr 1fr 40px;gap:5px;padding:8px}.setrow input{font-size:14px;padding:9px 3px}.workoutBtn{padding:14px}.stats{gap:8px}}
 </style>
 </head>
@@ -22,23 +34,25 @@
 <main id="home" class="view">
 <div class="hero"><div class="muted">JOUW TRAINING, JOUW PROGRESSIE</div><h1>Goed bezig.<br>Elke set telt.</h1><div class="muted" id="lastTraining">Nog geen training geregistreerd</div></div>
 <div class="workouts"><button class="workoutBtn" onclick="startWorkout('A')">Start Workout A<span>Fullbody 1 · 9 oefeningen</span></button><button class="workoutBtn" onclick="startWorkout('B')">Start Workout B<span>Fullbody 2 · 9 oefeningen</span></button></div>
+<div id="resumeCard"></div>
 <h2>Deze week</h2><div class="stats"><div class="stat"><span class="muted">Trainingen</span><b id="weekCount">0</b><span class="muted">deze week</span></div><div class="stat"><span class="muted">Totaal afgerond</span><b id="totalCount">0</b><span class="muted">trainingen</span></div></div>
 <h2>Recente prestaties</h2><div id="recent" class="card muted">Je prestaties verschijnen hier na je eerste training.</div>
 <h2>Persoonlijke records</h2><div id="records" class="card muted">Nog geen records.</div>
 </main>
 <main id="training" class="view hidden">
-<div class="sectiontitle"><div><div class="muted" id="workoutSub">WORKOUT A</div><h1 id="workoutTitle">Fullbody 1</h1></div><button class="ghost" onclick="showView('home')">Sluiten</button></div>
+<div class="sectiontitle"><div><div class="muted" id="workoutSub">WORKOUT A</div><h1 id="workoutTitle">Fullbody 1</h1></div><button class="ghost" onclick="closeTrainingView()">Sluiten</button></div>
 <div class="row muted"><span id="elapsed">00:00</span><span id="exerciseProgress" style="text-align:right">0 / 9 oefeningen</span></div><div class="bar"><i id="progressBar"></i></div>
 <div id="exerciseList"></div>
-<div class="timer"><div class="muted" style="color:#c6d2cc">RUSTTIMER</div><strong id="timerDisplay">01:00</strong><div class="row"><button onclick="startTimer()">Start rust</button><button class="secondary" onclick="pauseTimer()">Pauze</button><button class="secondary" onclick="resetTimer()">Opnieuw</button><button class="ghost" onclick="stopTimer()">Stop</button></div><div id="timerMessage" class="small" style="margin-top:6px;color:#c6d2cc">Kies start rust na je set.</div></div>
+
 <div class="card"><h3>Notitie bij deze training</h3><textarea id="workoutNote" placeholder="Bijvoorbeeld: voelde sterk vandaag..." oninput="saveActive()"></textarea></div>
-<div class="row"><button class="secondary" onclick="finishWorkout()">Training afronden</button><button class="ghost" onclick="showView('home')">Verder later</button></div>
+<div class="row"><button class="secondary" id="finishButton" onclick="finishWorkout()">Training afronden</button><button class="ghost" onclick="saveForLater()">Verder later</button></div>
 </main>
-<main id="history" class="view hidden"><h1>Trainingsgeschiedenis</h1><p class="muted">Open een training om de geregistreerde sets terug te zien.</p><div id="historyList"></div></main>
+<main id="history" class="view hidden"><h1>Trainingsgeschiedenis</h1><p class="muted">Open een training om sets terug te zien of achteraf aan te passen.</p><div id="historyList"></div></main>
 <main id="progress" class="view hidden"><h1>Jouw progressie</h1><p class="muted">Kies een oefening om je gewicht en trainingsvolume te bekijken.</p><select id="progressExercise" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white" onchange="renderProgress()"></select><div class="card"><h3>Gewicht per training (kg)</h3><div id="chart" style="height:190px;display:flex;align-items:end;gap:8px;padding:18px 4px 28px"></div><div id="progressDetails" class="muted"></div></div><div id="allRecords"></div></main>
 <main id="backup" class="view hidden"><h1>Back-up & gegevens</h1><p class="muted">Je gegevens worden op dit apparaat opgeslagen. Maak regelmatig een back-up.</p><div class="card"><h3>Back-up exporteren</h3><p class="muted">Bewaar al je trainingen, notities en records als JSON-bestand.</p><button onclick="exportJSON()">Download JSON-back-up</button><button class="secondary" onclick="exportCSV()" style="margin-top:8px">Download CSV-overzicht</button></div><div class="card"><h3>Back-up terugzetten</h3><p class="muted">Gegevens worden samengevoegd. Bestaande trainingen met hetzelfde ID worden niet dubbel toegevoegd.</p><input type="file" id="importFile" accept=".json,application/json" style="margin:10px 0"><button onclick="importJSON()">Importeer back-up</button></div><div class="card"><h3>Gegevensbeheer</h3><p class="muted">Verwijder alle lokaal opgeslagen gegevens. Maak eerst een back-up als je iets wilt bewaren.</p><button class="ghost" onclick="clearData()">Wis alle gegevens</button></div><div class="notice">Tip: voeg deze app toe aan je Android-startscherm en maak na belangrijke trainingsperiodes een back-up.</div></main>
 </div>
 <script>
+
 const workouts={
 A:{name:"Fullbody 1",groups:[
 {label:"Superset A",items:[["Lying Leg Curl",12,"10–12","4-0-1-0",60,false],["Chest Supported Seated Row, Pronated Grip",12,"10–12","3-1-1-0",60,false]]},
@@ -52,51 +66,128 @@ B:{name:"Fullbody 2",groups:[
 {label:"Trainingsblok D",items:[["Leg Press",12,"10–12","4-0-1-0",30,false],["Woodchopper Mid",12,"10–12","4-0-1-0",60,false],["GHD Crunch",12,"10–12","4-0-1-0",30,false]]}]}
 };
 const allExercises=Object.keys(workouts).flatMap(k=>workouts[k].groups.flatMap(g=>g.items.map(x=>x[0])));
-let db=loadDB(), active=null, timerEnd=0, timerInterval=null, elapsedInterval=null, timerPaused=false, timerRemaining=60;
+let db=loadDB(), active=null, timerInterval=null, elapsedInterval=null, editingSessionId=null;
 function loadDB(){try{return JSON.parse(localStorage.getItem("strengthDB")||'{"sessions":[],"active":null}')}catch(e){return {sessions:[],active:null}}}
-function persist(){localStorage.setItem("strengthDB",JSON.stringify(db));document.getElementById("saveState").textContent="Opgeslagen ✓"}
+function persist(){localStorage.setItem("strengthDB",JSON.stringify(db));let s=document.getElementById("saveState");if(s)s.textContent="Opgeslagen ✓"}
+function storeCurrent(){if(!active)return;if(!editingSessionId)db.active=active;persist();}
+function exerciseArt(name){
+ const n=name.toLowerCase();
+ let pose="stand";
+ if(/curl|extension|press|lunge|squat|leg press/.test(n))pose="legs";
+ if(/row|pulldown|face pull/.test(n))pose="pull";
+ if(/deadlift|thrust|side bend|woodchopper/.test(n))pose="hinge";
+ if(/bench|shoulder press/.test(n))pose="press";
+ if(/pallof|crunch/.test(n))pose="core";
+ const poses={
+ stand:'<circle cx="32" cy="12" r="5"/><path d="M32 17v18m0-12-11 8m11-8 11 8m-11 4-9 15m9-15 9 15"/>',
+ legs:'<circle cx="32" cy="10" r="5"/><path d="M32 15v15m0-9-13 4m13-4 13 4m-13 5-12 9 5 10m7-19 10 8-2 11"/>',
+ pull:'<circle cx="31" cy="13" r="5"/><path d="M31 18v18m0-13-13 9-5 10m18-19 13 9 5 10m-18-6-8 15m8-15 8 15"/>',
+ hinge:'<circle cx="40" cy="13" r="5"/><path d="M36 18 25 31l-9 3m9-3 13 4 9 15m-22-19-4 17m4-17-12 4"/>',
+ press:'<circle cx="32" cy="18" r="5"/><path d="M32 23v17m0-13-14-8m14 8 14-8m-14 21-10 10m10-10 10 10M12 12h40M16 8v8m32-8v8"/>',
+ core:'<circle cx="28" cy="17" r="5"/><path d="M31 22 42 32l-7 9m-4-19-12 9-7 1m23 9-8 10m8-10 8 10"/>'
+ };
+ return `<svg viewBox="0 0 64 64" fill="none" stroke="#263b35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Schematische oefening">${poses[pose]}<path d="M7 56h50" stroke="#9bb6a5" stroke-width="1.5"/></svg>`;
+}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function dateStr(d){return new Date(d).toLocaleDateString("nl-NL",{day:"numeric",month:"short",year:"numeric"})}
 function previousSession(key){return [...db.sessions].filter(s=>s.key===key&&s.status==="done").sort((a,b)=>b.started-a.started)[0]}
 function startWorkout(key){
- if(active&&!confirm("Je hebt nog een training open. Deze bewaren en een nieuwe starten?"))return;
+ if(db.active&&!editingSessionId){alert("Je hebt nog een training openstaan. Hervat die eerst via het overzicht of rond die training af.");renderHome();return;}
  const prev=previousSession(key), exercises=[];
  workouts[key].groups.forEach((g,gi)=>g.items.forEach((item,ei)=>{
   const old=prev?.exercises.find(e=>e.name===item[0]);
   exercises.push({name:item[0],group:g.label,groupIndex:gi,exerciseIndex:ei,repDefault:item[1],repLabel:item[2],tempo:item[3],rest:item[4],unilateral:item[5],note:"",sets:[0,1,2].map(i=>({weight:old?.sets?.[i]?.weight??"",reps:old?.sets?.[i]?.reps??item[1],done:false,previous:old?.sets?.[i]?{weight:old.sets[i].weight,reps:old.sets[i].reps}:null}))})
  }));
- active={id:uid(),key,started:Date.now(),status:"active",exercises,note:""};db.active=active;persist();renderWorkout();showView("training");startElapsed();
+ active={id:uid(),key,started:Date.now(),status:"active",exercises,note:"",timer:null};editingSessionId=null;db.active=active;persist();renderWorkout();showView("training");startElapsed();
 }
-function saveActive(){if(!active)return;active.note=document.getElementById("workoutNote").value;db.active=active;persist()}
-function updateSet(ei,si,field,value){active.exercises[ei].sets[si][field]=value;db.active=active;persist();updateProgress()}
-function changeVal(ei,si,field,delta){let s=active.exercises[ei].sets[si],v=Number(s[field]||0);v=Math.max(0,field==="weight"?Math.round((v+delta)*100)/100:v+delta);s[field]=v;db.active=active;persist();renderWorkout()}
-function toggleDone(ei,si){let s=active.exercises[ei].sets[si];s.done=!s.done;db.active=active;persist();renderWorkout();if(s.done) {timerRemaining=active.exercises[ei].rest;document.getElementById("timerDisplay").textContent=fmt(timerRemaining);document.getElementById("timerMessage").textContent="Rusttijd ingesteld op "+timerRemaining+" seconden."}}
+function saveActive(){if(!active)return;const note=document.getElementById("workoutNote");if(note)active.note=note.value;storeCurrent();}
+function updateSet(ei,si,field,value){active.exercises[ei].sets[si][field]=value;storeCurrent();updateProgress();}
+function changeVal(ei,si,field,delta){let s=active.exercises[ei].sets[si],v=Number(s[field]||0);v=Math.max(0,field==="weight"?Math.round((v+delta)*100)/100:v+delta);s[field]=v;storeCurrent();renderWorkout();}
+function toggleDone(ei,si){let s=active.exercises[ei].sets[si];s.done=!s.done;storeCurrent();renderWorkout();if(s.done&&!editingSessionId)startExerciseTimer(ei,active.exercises[ei].rest);}
 function renderWorkout(){
- if(!active)return;document.getElementById("workoutSub").textContent="WORKOUT "+active.key;document.getElementById("workoutTitle").textContent=workouts[active.key].name;document.getElementById("workoutNote").value=active.note||"";
+ if(!active)return;
+ document.getElementById("workoutSub").textContent=(editingSessionId?"TRAINING BEWERKEN · ":"WORKOUT ")+active.key;
+ document.getElementById("workoutTitle").textContent=workouts[active.key].name;
+ document.getElementById("workoutNote").value=active.note||"";
+ document.getElementById("finishButton").textContent=editingSessionId?"Wijzigingen opslaan":"Training afronden";
+ const laterButton=document.querySelector('[onclick="saveForLater()"]');if(laterButton)laterButton.style.display=editingSessionId?"none":"";
+ if(editingSessionId)document.getElementById("elapsed").textContent=fmt(active.duration||0);
  let html="",count=0,done=0,lastGroup="";
  active.exercises.forEach((e,ei)=>{
   if(e.group!==lastGroup){html+=`<h2>${e.group}</h2>`;lastGroup=e.group}
-  html+=`<section class="exercise"><div class="exhead"><div><h3>${e.exerciseIndex===0?["A1","B1","C1","D1"][e.groupIndex]:e.groupIndex===3?"D"+(e.exerciseIndex+1):["A2","B2","C2"][e.groupIndex]} · ${e.name}</h3><div class="exmeta">3 sets · ${e.repLabel} herhalingen · Tempo ${e.tempo} · Rust ${e.rest} sec</div></div><span class="tag">${e.unilateral?"Per kant":"Per set"}</span></div>
+  html+=`<section class="exercise"><div class="exhead"><div class="exercise-top"><div class="exercise-art">${exerciseArt(e.name)}</div><div><h3>${e.exerciseIndex===0?["A1","B1","C1","D1"][e.groupIndex]:e.groupIndex===3?"D"+(e.exerciseIndex+1):["A2","B2","C2"][e.groupIndex]} · ${e.name}</h3><div class="exmeta">3 sets · ${e.repLabel} herhalingen · Tempo ${e.tempo} · Rust ${e.rest} sec</div></div></div><span class="tag">${e.unilateral?"Per kant":"Per set"}</span></div>
   <div class="setrow small muted"><span>Set</span><span>Gewicht (kg)</span><span>Herhalingen</span><span>Klaar</span></div>`;
   e.sets.forEach((s,si)=>{count++;if(s.done)done++;html+=`<div class="setrow"><span class="setnum">${si+1}</span><div class="stepper"><button onclick="changeVal(${ei},${si},'weight',-1)">−</button><input aria-label="Gewicht set ${si+1}" type="number" step="0.5" value="${s.weight}" placeholder="kg" onchange="updateSet(${ei},${si},'weight',this.value)"><button onclick="changeVal(${ei},${si},'weight',1)">+</button></div><div class="stepper"><button onclick="changeVal(${ei},${si},'reps',-1)">−</button><input aria-label="Herhalingen set ${si+1}" type="number" step="1" value="${s.reps}" onchange="updateSet(${ei},${si},'reps',this.value)"><button onclick="changeVal(${ei},${si},'reps',1)">+</button></div><button class="done ${s.done?'checked':''}" onclick="toggleDone(${ei},${si})">${s.done?"✓":"○"}</button></div>${s.previous?`<div class="prev">Vorige keer: ${s.previous.weight||"—"} kg × ${s.previous.reps}${e.unilateral?" per kant":""}</div>`:`<div class="prev">Vorige keer: nog geen registratie</div>`}`});
-  html+=`<div style="padding:10px 14px"><textarea placeholder="Notitie bij ${e.name}" onchange="active.exercises[${ei}].note=this.value;db.active=active;persist()">${e.note||""}</textarea></div></section>`;
+  const t=active.timer&&active.timer.exerciseIndex===ei?active.timer:null;
+  const seconds=t?(t.running?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):t.remaining):e.rest;
+  const label=t?(t.running?"Rust loopt…":seconds===0?"Rusttijd voorbij":"Timer gepauzeerd"):"Na een set start de rust automatisch";
+  html+=`<div class="exercise-timer"><div class="exercise-timer-head"><span class="small"><b>Rusttimer</b> · ${editingSessionId?"Timer uit tijdens bewerken":label}</span><strong id="exerciseTimer-${ei}">${fmt(seconds)}</strong></div>${editingSessionId?"":`<div class="row"><button class="secondary" onclick="startExerciseTimer(${ei},${e.rest})">Start / opnieuw</button><button class="ghost" onclick="pauseExerciseTimer()">Pauze</button><button class="ghost" onclick="skipExerciseTimer()">Overslaan</button></div>`}</div>
+  <div style="padding:10px 14px"><textarea placeholder="Notitie bij ${e.name}" onchange="active.exercises[${ei}].note=this.value;storeCurrent()">${e.note||""}</textarea></div></section>`;
  });
  document.getElementById("exerciseList").innerHTML=html;document.getElementById("exerciseProgress").textContent=done+" / "+count+" sets";document.getElementById("progressBar").style.width=(done/count*100)+"%";
 }
 function updateProgress(){renderWorkout()}
 function startElapsed(){clearInterval(elapsedInterval);elapsedInterval=setInterval(()=>{if(active)document.getElementById("elapsed").textContent=fmt(Math.floor((Date.now()-active.started)/1000))},1000)}
 function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
-function startTimer(){if(timerInterval)clearInterval(timerInterval);timerPaused=false;timerEnd=Date.now()+timerRemaining*1000;document.getElementById("timerMessage").textContent="Rust loopt…";timerInterval=setInterval(tickTimer,250);tickTimer()}
-function tickTimer(){timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));document.getElementById("timerDisplay").textContent=fmt(timerRemaining);if(timerRemaining<=0){clearInterval(timerInterval);timerInterval=null;document.getElementById("timerMessage").textContent="Rusttijd voorbij! Tijd voor de volgende set.";if(navigator.vibrate)navigator.vibrate([250,120,250]);if("Notification"in window&&Notification.permission==="granted")new Notification("Rusttijd voorbij",{body:"Tijd voor je volgende set!"})}}
-function pauseTimer(){if(!timerInterval)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerPaused=true;document.getElementById("timerMessage").textContent="Timer gepauzeerd."}
-function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRemaining=active?60:60;document.getElementById("timerDisplay").textContent=fmt(timerRemaining);document.getElementById("timerMessage").textContent="Timer opnieuw ingesteld."}
-function stopTimer(){clearInterval(timerInterval);timerInterval=null;timerRemaining=0;document.getElementById("timerDisplay").textContent="00:00";document.getElementById("timerMessage").textContent="Timer gestopt."}
-function finishWorkout(){if(!active)return;if(!confirm("Deze training afronden en bewaren?"))return;active.ended=Date.now();active.duration=Math.round((active.ended-active.started)/1000);active.status="done";db.sessions.push(active);db.active=null;active=null;clearInterval(elapsedInterval);stopTimer();persist();showView("home");renderHome()}
+function startTimer(){if(active)startExerciseTimer(0,active.exercises[0].rest);}
+function tickTimer(){tickExerciseTimer();}
+function pauseTimer(){pauseExerciseTimer();}
+function resetTimer(){if(active)startExerciseTimer(active.timer?.exerciseIndex||0,active.exercises[active.timer?.exerciseIndex||0].rest);}
+function stopTimer(){skipExerciseTimer();}
+function startExerciseTimer(ei,seconds){
+ if(!active||editingSessionId)return;
+ active.timer={exerciseIndex:ei,endAt:Date.now()+seconds*1000,remaining:seconds,running:true,alerted:false};
+ storeCurrent();renderWorkout();clearInterval(timerInterval);timerInterval=setInterval(tickExerciseTimer,250);tickExerciseTimer();
+}
+function pauseExerciseTimer(){
+ if(!active?.timer||!active.timer.running)return;
+ active.timer.remaining=Math.max(0,Math.ceil((active.timer.endAt-Date.now())/1000));active.timer.running=false;storeCurrent();clearInterval(timerInterval);timerInterval=null;renderWorkout();
+}
+function skipExerciseTimer(){
+ if(!active?.timer)return;active.timer={...active.timer,remaining:0,running:false,endAt:0};storeCurrent();clearInterval(timerInterval);timerInterval=null;renderWorkout();
+}
+function tickExerciseTimer(){
+ if(!active?.timer)return;
+ const t=active.timer,remaining=t.running?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):t.remaining;
+ const el=document.getElementById("exerciseTimer-"+t.exerciseIndex);if(el)el.textContent=fmt(remaining);
+ if(t.running&&remaining<=0){t.running=false;t.remaining=0;t.endAt=0;storeCurrent();clearInterval(timerInterval);timerInterval=null;const msg=document.querySelectorAll(".exercise-timer")[t.exerciseIndex];if(msg){const label=msg.querySelector(".small");if(label)label.innerHTML="<b>Rusttimer</b> · Rusttijd voorbij";}if(navigator.vibrate)navigator.vibrate([250,120,250]);if("Notification"in window&&Notification.permission==="granted")new Notification("Rusttijd voorbij",{body:"Tijd voor je volgende set!"});}
+}
+function saveForLater(){if(!active)return;saveActive();clearInterval(elapsedInterval);clearInterval(timerInterval);timerInterval=null;editingSessionId=null;active=null;showView("home");renderHome();}
+function closeTrainingView(){if(editingSessionId){if(!confirm("Wijzigingen aan deze training niet opslaan?"))return;editingSessionId=null;active=null;}showView("home");renderHome();}
+function editSession(id){const s=db.sessions.find(x=>x.id===id);if(!s)return;editingSessionId=id;active=JSON.parse(JSON.stringify(s));active.timer=null;renderWorkout();showView("training");}
+
+function finishWorkout(){
+ if(!active)return;
+ if(editingSessionId){
+  const idx=db.sessions.findIndex(s=>s.id===editingSessionId);if(idx<0)return;
+  const original=db.sessions[idx];active.started=original.started;active.ended=original.ended;active.duration=original.duration;active.status="done";active.timer=null;
+  db.sessions[idx]=JSON.parse(JSON.stringify(active));editingSessionId=null;active=null;persist();showView("history");renderHistory();return;
+ }
+ if(!confirm("Deze training afronden en bewaren?"))return;
+ active.ended=Date.now();active.duration=Math.round((active.ended-active.started)/1000);active.status="done";active.timer=null;db.sessions.push(active);db.active=null;active=null;clearInterval(elapsedInterval);clearInterval(timerInterval);timerInterval=null;persist();showView("home");renderHome();
+}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("hidden",v.id!==id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="history")renderHistory();if(id==="progress")setupProgress();if(id==="home")renderHome()}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
-function renderHome(){let done=db.sessions.filter(s=>s.status==="done").sort((a,b)=>b.started-a.started),last=done[0];document.getElementById("lastTraining").textContent=last?"Laatst getraind: Workout "+last.key+" · "+dateStr(last.started):"Nog geen training geregistreerd";let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));monday.setHours(0,0,0,0);document.getElementById("weekCount").textContent=done.filter(s=>s.started>=monday.getTime()).length;document.getElementById("totalCount").textContent=done.length;document.getElementById("recent").innerHTML=last?`<b>Workout ${last.key} · ${dateStr(last.started)}</b><p class="muted">${last.exercises.filter(e=>e.sets.some(s=>s.done)).length} oefeningen geregistreerd · ${fmt(last.duration||0)}</p>`:"Je prestaties verschijnen hier na je eerste training.";let r=calculateRecords();document.getElementById("records").innerHTML=Object.keys(r).length?Object.entries(r).sort((a,b)=>b[1].weight-a[1].weight).slice(0,5).map(([n,v])=>`<div class="historyitem"><span>${n}</span><b>${v.weight} kg</b></div>`).join(""):"Nog geen records."}
-function renderHistory(){let arr=[...db.sessions].sort((a,b)=>b.started-a.started);document.getElementById("historyList").innerHTML=arr.length?arr.map(s=>`<div class="card"><div class="historyitem"><div><b>Workout ${s.key} · ${workouts[s.key].name}</b><div class="muted">${dateStr(s.started)} · ${fmt(s.duration||0)}</div></div><button class="secondary" onclick="viewSession('${s.id}')">Bekijk</button></div></div>`).join(""):"<div class='card muted'>Je afgeronde trainingen verschijnen hier.</div>"}
-function viewSession(id){let s=db.sessions.find(x=>x.id===id);if(!s)return;let content=s.exercises.map(e=>`<div class="card"><b>${e.name}</b>${e.sets.map((x,i)=>`<div class="muted">Set ${i+1}: ${x.weight||"—"} kg × ${x.reps} ${x.done?"✓":""}</div>`).join("")}${e.note?`<p class="muted">${e.note}</p>`:""}</div>`).join("");document.getElementById("historyList").innerHTML=`<button class="ghost" onclick="renderHistory()">← Terug naar geschiedenis</button><h2>Workout ${s.key} · ${dateStr(s.started)}</h2><p class="muted">Duur: ${fmt(s.duration||0)}</p>${content}<div class="card">Notitie: ${s.note||"Geen notitie"}</div>`}
+function renderHome(){
+ let done=db.sessions.filter(s=>s.status==="done").sort((a,b)=>b.started-a.started),last=done[0];
+ document.getElementById("lastTraining").textContent=last?"Laatst getraind: Workout "+last.key+" · "+dateStr(last.started):"Nog geen training geregistreerd";
+ let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));monday.setHours(0,0,0,0);
+ document.getElementById("weekCount").textContent=done.filter(s=>s.started>=monday.getTime()).length;document.getElementById("totalCount").textContent=done.length;
+ document.getElementById("recent").innerHTML=last?`<b>Workout ${last.key} · ${dateStr(last.started)}</b><p class="muted">${last.exercises.filter(e=>e.sets.some(s=>s.done)).length} oefeningen geregistreerd · ${fmt(last.duration||0)}</p>`:"Je prestaties verschijnen hier na je eerste training.";
+ let r=calculateRecords();document.getElementById("records").innerHTML=Object.keys(r).length?Object.entries(r).sort((a,b)=>b[1].weight-a[1].weight).slice(0,5).map(([n,v])=>`<div class="historyitem"><span>${n}</span><b>${v.weight} kg</b></div>`).join(""):"Nog geen records.";
+ const resume=document.getElementById("resumeCard");
+ if(resume)resume.innerHTML=db.active?`<div class="resume-card"><b>Je hebt een training openstaan</b><p class="muted">Workout ${db.active.key} · ${workouts[db.active.key].name} · gestart ${dateStr(db.active.started)}</p><button onclick="resumeWorkout()">Verder met mijn training</button></div>`:"";
+}
+function renderHistory(){
+ let arr=[...db.sessions].sort((a,b)=>b.started-a.started);
+ document.getElementById("historyList").innerHTML=arr.length?arr.map(s=>`<div class="card"><div class="historyitem"><div><b>Workout ${s.key} · ${workouts[s.key].name}</b><div class="muted">${dateStr(s.started)} · ${fmt(s.duration||0)}</div></div><div class="row"><button class="secondary" onclick="viewSession('${s.id}')">Bekijk</button><button class="ghost" onclick="editSession('${s.id}')">Bewerken</button></div></div></div>`).join(""):"<div class='card muted'>Je afgeronde trainingen verschijnen hier.</div>";
+}
+function viewSession(id){
+ let s=db.sessions.find(x=>x.id===id);if(!s)return;
+ let content=s.exercises.map(e=>`<div class="card"><b>${e.name}</b>${e.sets.map((x,i)=>`<div class="muted">Set ${i+1}: ${x.weight||"—"} kg × ${x.reps} ${x.done?"✓":""}</div>`).join("")}${e.note?`<p class="muted">${e.note}</p>`:""}</div>`).join("");
+ document.getElementById("historyList").innerHTML=`<button class="ghost" onclick="renderHistory()">← Terug naar geschiedenis</button><button class="secondary" onclick="editSession('${s.id}')">Training bewerken</button><h2>Workout ${s.key} · ${dateStr(s.started)}</h2><p class="muted">Duur: ${fmt(s.duration||0)}</p>${content}<div class="card">Notitie: ${s.note||"Geen notitie"}</div>`;
+}
+function resumeWorkout(){if(!db.active)return;active=db.active;editingSessionId=null;renderWorkout();showView("training");startElapsed();if(active.timer?.running){clearInterval(timerInterval);timerInterval=setInterval(tickExerciseTimer,250);tickExerciseTimer();}}
 function calculateRecords(){let r={};db.sessions.filter(s=>s.status==="done").forEach(s=>s.exercises.forEach(e=>e.sets.forEach(x=>{let w=Number(x.weight);if(x.done&&w>0&&(!r[e.name]||w>r[e.name].weight))r[e.name]={weight:w,reps:x.reps}})));return r}
 function setupProgress(){let sel=document.getElementById("progressExercise");if(!sel.options.length)sel.innerHTML=allExercises.map(n=>`<option>${n}</option>`).join("");renderProgress()}
 function renderProgress(){let name=document.getElementById("progressExercise").value||allExercises[0],data=[];db.sessions.filter(s=>s.status==="done").sort((a,b)=>a.started-b.started).forEach(s=>{let e=s.exercises.find(x=>x.name===name);if(e){let vals=e.sets.filter(x=>x.done&&Number(x.weight)>0).map(x=>Number(x.weight));if(vals.length)data.push({date:dateStr(s.started),weight:Math.max(...vals),volume:e.sets.filter(x=>x.done).reduce((a,x)=>a+Number(x.weight||0)*Number(x.reps||0),0)})}});let max=Math.max(1,...data.map(x=>x.weight));document.getElementById("chart").innerHTML=data.length?data.slice(-12).map(x=>`<div style="flex:1;min-width:18px;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;gap:5px"><span class="small">${x.weight}</span><div style="height:${Math.max(5,x.weight/max*115)}px;background:#8eb69b;border-radius:7px 7px 2px 2px"></div><span class="small muted" style="writing-mode:vertical-rl;transform:rotate(180deg);height:36px;margin:auto">${x.date}</span></div>`).join(""):"<span class='muted'>Nog geen gewichten geregistreerd.</span>";document.getElementById("progressDetails").textContent=data.length?`${data.length} registraties · hoogste gewicht ${max} kg · laatste trainingsvolume ${data[data.length-1].volume} kg-reps`:"Registreer een set met gewicht om progressie te zien.";let r=calculateRecords();document.getElementById("allRecords").innerHTML="<h2>Persoonlijke records</h2>"+(Object.entries(r).map(([n,v])=>`<div class="card historyitem"><span>${n}</span><b>${v.weight} kg × ${v.reps}</b></div>`).join("")||"<p class='muted'>Nog geen records.</p>")}
@@ -105,9 +196,10 @@ function exportJSON(){download("krachttraining-backup-"+new Date().toISOString()
 function exportCSV(){let rows=[["datum","workout","oefening","set","gewicht_kg","herhalingen","voltooid","notitie"]];db.sessions.forEach(s=>s.exercises.forEach(e=>e.sets.forEach((x,i)=>rows.push([new Date(s.started).toISOString(),s.key,e.name,i+1,x.weight,x.reps,x.done,e.note||""]))));let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");download("krachttraining.csv","\ufeff"+csv,"text/csv;charset=utf-8")}
 function importJSON(){let f=document.getElementById("importFile").files[0];if(!f){alert("Kies eerst een JSON-back-up.");return}let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!Array.isArray(x.sessions))throw Error();let ids=new Set(db.sessions.map(s=>s.id));x.sessions.forEach(s=>{if(s.id&&!ids.has(s.id)){db.sessions.push(s);ids.add(s.id)}});if(x.active&&!db.active)db.active=x.active;persist();alert("Back-up geïmporteerd. Dubbele trainingen zijn overgeslagen.");renderHome()}catch(e){alert("Dit bestand lijkt geen geldige krachttraining-back-up te zijn.")}};rd.readAsText(f)}
 function clearData(){if(confirm("Weet je zeker dat je alle trainingen en gegevens op dit apparaat wilt verwijderen?")){localStorage.removeItem("strengthDB");db={sessions:[],active:null};active=null;renderHome();alert("Lokale gegevens gewist.")}}
-function restoreActive(){if(db.active){active=db.active;renderWorkout();startElapsed();}}
+function restoreActive(){active=null;renderHome();}
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 if("Notification"in window&&Notification.permission==="default"){} 
-renderHome();restoreActive();
+renderHome();restoreActive();document.addEventListener("visibilitychange",()=>{if(!document.hidden)tickExerciseTimer();});
+
 </script>
 </body></html>
